@@ -317,7 +317,8 @@ mod app {
                         other => other,
                     }
                 })
-                .unwrap();
+                // .unwrap();
+                .unwrap_or_else(|err| log::warn!("Error polling MQTT control: {:?}", err));
 
             // Handle the network stack processing if needed.
             c.shared.net_devices.lock(|net| net.process());
